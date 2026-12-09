@@ -1,0 +1,27 @@
+<Window x:Class="Kvn.Windows.ProfileTransferDialog" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="450" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource ShellBackdrop}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="{StaticResource UiFont}" FontSize="{StaticResource BodySize}" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource KvnButton}"/>
+        <Style TargetType="PasswordBox" BasedOn="{StaticResource KvnPasswordBox}"/>
+    </Window.Resources>
+    <StackPanel Margin="24,19,24,20">
+        <TextBlock x:Name="Heading" Style="{StaticResource PageTitle}"/>
+        <TextBlock x:Name="Hint" Style="{StaticResource Caption}" Margin="0,6,0,15"/>
+        <TextBlock x:Name="PasswordLabel" Text="Пароль файла" Style="{StaticResource Caption}" Margin="0,0,0,5"/>
+        <PasswordBox x:Name="Password" AutomationProperties.LabeledBy="{Binding ElementName=PasswordLabel}"/>
+        <StackPanel x:Name="Confirmation" Margin="0,12,0,0">
+            <TextBlock x:Name="RepeatLabel" Text="Повторите пароль" Style="{StaticResource Caption}" Margin="0,0,0,5"/>
+            <PasswordBox x:Name="RepeatedPassword" AutomationProperties.LabeledBy="{Binding ElementName=RepeatLabel}"/>
+        </StackPanel>
+        <TextBlock x:Name="Feedback" Style="{StaticResource Caption}" Margin="0,10,0,0" Visibility="Collapsed"
+                   AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="Cancel" Content="Отмена" IsCancel="True" Margin="0,0,8,0"/>
+            <Button x:Name="Confirm" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Confirm_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

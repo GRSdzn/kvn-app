@@ -18,6 +18,7 @@ var happ = Subscription.Parse(Base64(node), $"happ://routing/onadd/{profile}", "
 var incy = Subscription.Parse(Base64(node + "\nincy://routing/onadd/" + profile), null, null, null, FeedKind.Incy);
 Check(happ.Nodes.Length == 1 && happ.Routing?.GlobalProxy == false && happ.RefreshAfter.TotalHours == 12, "Happ header");
 Check(incy.Routing?.ProxySites.Single() == "domain:example.org", "Incy body");
+ProfileBackupChecks.Run(happ, incy);
 string described = $"#Profile-Title: Из тела\n#announce: Объявление\n#profile-update-interval: 8\n{node}";
 var branded = Subscription.Parse(Base64(described), null, null, "6", FeedKind.Incy,
     key => key == "profile-title" ? $"base64:{Base64("Мой VPN\nУзлы в Европе")}" : null);

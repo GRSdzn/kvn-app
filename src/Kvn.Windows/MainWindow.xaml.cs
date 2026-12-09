@@ -173,10 +173,13 @@ public partial class MainWindow : Window
     private bool ForceFull => ModePicker.SelectedIndex != 0;
     private bool RouteApplications => ModePicker.SelectedIndex == 2;
 
-    private void SaveWorkspace(InterfaceTheme? theme = null) => storage.SaveProtected(WorkspaceSettings.FileName,
+    private WorkspaceSettings CaptureWorkspace(InterfaceTheme? theme = null) =>
         new WorkspaceSettings(feeds.Select(feed => feed.Record).ToArray(), selectedFeedId, selectedNodeId,
             localRules.ToArray(), ForceFull, favorites.ToArray(), directApps.Select(app => app.Path).ToArray(), RouteApplications,
-            AutoReconnectToggle.IsChecked == true, theme ?? appearance));
+            AutoReconnectToggle.IsChecked == true, theme ?? appearance);
+
+    private void SaveWorkspace(InterfaceTheme? theme = null) =>
+        storage.SaveProtected(WorkspaceSettings.FileName, CaptureWorkspace(theme));
 
     private void ThemeChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -992,6 +995,8 @@ public partial class MainWindow : Window
         RecoverButton.IsEnabled = !busy;
         CheckButton.IsEnabled = running && !busy;
         UpdatesButton.IsEnabled = !busy;
+        ImportProfileButton.IsEnabled = !busy;
+        ExportProfileButton.IsEnabled = !busy && feeds.Count > 0;
         LockDetail.Text = firewallArmed == true
             ? "Блокировка Windows действует при остановке ядра." : firewallArmed == false
             ? "Блокировка Windows включается при подключении VPN." : "Для управления защитой Windows могут потребоваться права администратора.";
@@ -1255,6 +1260,61 @@ public partial class MainWindow : Window
         if (runtime.Running || retries.Pending)
             throw new InvalidOperationException("Отключите VPN или остановите переподключение перед перезапуском. Загруженный пакет сохранён.");
         return UpdateInstallation.Default.StartPrepared(update, token);
+    }
+
+    private void ExportProfile_Click(object sender, RoutedEventArgs e) => ShowProfileTransfer(exporting: true);
+    private void ImportProfile_Click(object sender, RoutedEventArgs e) => ShowProfileTransfer(exporting: false);
+
+    private void ShowProfileTransfer(bool exporting)
+    {
+        if (busy || modal || (exporting && feeds.Count == 0)) return;
+        modal = true;
+        try
+        {
+            FileDialog file = exporting ? new SaveFileDialog { FileName = "KVN-profile", AddExtension = true } : new OpenFileDialog();
+            file.Title = exporting ? "Сохранить профиль KVN" : "Открыть профиль KVN";
+            file.DefaultExt = ProfileBackup.Extension;
+            file.Filter = $"Профиль KVN (*{ProfileBackup.Extension})|*{ProfileBackup.Extension}";
+            if (file.ShowDialog(this) != true) return;
+
+            var snapshot = CaptureWorkspace();
+            string path = file.FileName;
+            var dialog = new ProfileTransferDialog(exporting, exporting
+                ? password => Task.Run(() => ProfileBackup.Write(path, PortableProfile.Capture(snapshot), password))
+                : password => ImportProfile(path, password, snapshot)) { Owner = this };
+            if (dialog.ShowDialog() == true && exporting) ShowStatus("Профиль экспортирован.");
+        }
+        finally
+        {
+            modal = false;
+            UpdateState();
+        }
+    }
+
+    private async Task ImportProfile(string path, string password, WorkspaceSettings snapshot)
+    {
+        var merged = await Task.Run(() =>
+        {
+            var result = ProfileBackup.Read(path, password).MergeInto(snapshot);
+            storage.SaveProtected(WorkspaceSettings.FileName, result);
+            return result;
+        });
+
+        var existing = feeds.ToDictionary(feed => feed.Id);
+        foreach (var record in merged.Feeds)
+        {
+            if (!existing.TryGetValue(record.Id, out var feed)) feeds.Add(new FeedView(record));
+            else if (!ReferenceEquals(feed.Record, record))
+            {
+                feed.Record = record;
+                feed.RebuildServers();
+            }
+        }
+        selectedFeedId = merged.SelectedFeed;
+        selectedNodeId = merged.SelectedNode;
+        favorites.UnionWith(merged.Favorites);
+        RefreshViews();
+        ShowStatus($"Профиль импортирован. Добавлено подписок: {merged.Feeds.Length - snapshot.Feeds.Length}.");
     }
 
     private async void StartupChanged(object sender, RoutedEventArgs e)
