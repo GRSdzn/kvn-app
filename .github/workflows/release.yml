@@ -1,0 +1,44 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and verify
+        shell: pwsh
+        run: |
+          $archive = ./scripts/package-release.ps1 -Tag $env:GITHUB_REF_NAME
+          dotnet run --project tests/Kvn.Checks -c Release -- .local/xray/xray.exe --updates-zip "$archive"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "KVN_RELEASE_ASSET=$archive" >> $env:GITHUB_ENV
+      - name: Publish latest stable release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $repo = $env:GITHUB_REPOSITORY
+          $latest = gh api "repos/$repo/releases/latest" --jq .tag_name 2>$null
+          if ($latest -match '^v\d+\.\d+\.\d+$' -and [version]$latest.Substring(1) -gt [version]$tag.Substring(1)) {
+            throw "A newer stable release already exists: $latest"
+          }
+          gh release view "$tag" --repo "$repo" > $null 2>&1
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          gh release create "$tag" "$env:KVN_RELEASE_ASSET" "$env:KVN_RELEASE_ASSET.sha256" --repo "$repo" --verify-tag --latest --generate-notes --title "KVN $tag"
+          exit $LASTEXITCODE

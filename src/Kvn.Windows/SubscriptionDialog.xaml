@@ -1,0 +1,31 @@
+<Window x:Class="Kvn.Windows.SubscriptionDialog" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Подписка" Width="455" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource ShellBackdrop}"
+        Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI Variable, Segoe UI"
+        FontSize="13" ThemeMode="Dark" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource KvnButton}"/>
+        <Style TargetType="PasswordBox" BasedOn="{StaticResource KvnPasswordBox}"/>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource KvnComboBox}"/>
+    </Window.Resources>
+    <StackPanel Margin="24,19,24,20">
+        <TextBlock x:Name="Heading" Text="Добавить подписку" Style="{StaticResource SectionTitle}" FontSize="22" Margin="0,0,0,15"/>
+        <TextBlock Text="HTTPS-ссылка" Style="{StaticResource Caption}" Margin="0,0,0,5"/>
+        <DockPanel Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="Вставить" Click="Paste_Click" Margin="7,0,0,0"/>
+            <PasswordBox x:Name="FeedUrl" AutomationProperties.Name="HTTPS-ссылка на подписку"/>
+        </DockPanel>
+        <TextBlock Text="Формат подписки" Style="{StaticResource Caption}" Margin="0,0,0,5"/>
+        <ComboBox x:Name="Format" AutomationProperties.Name="Формат подписки" SelectedIndex="0">
+            <ComboBoxItem Content="Happ"/><ComboBoxItem Content="Incy"/>
+        </ComboBox>
+        <TextBlock x:Name="Feedback" TextWrapping="Wrap" Foreground="{StaticResource ErrorBrush}" Margin="0,10,0,0" Visibility="Collapsed"
+                   AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="Cancel" Content="Отмена" IsCancel="True" Margin="0,0,8,0"/>
+            <Button x:Name="Save" Content="Добавить" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
