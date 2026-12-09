@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace Kvn.Windows;
 
@@ -77,7 +78,7 @@ internal partial class SubscriptionDialog : Window
 
     private void ShowFeedback(string message, bool error = false)
     {
-        Feedback.Foreground = (System.Windows.Media.Brush)FindResource(error ? "ErrorBrush" : "QuietBrush");
+        Feedback.SetResourceReference(TextBlock.ForegroundProperty, error ? "ErrorBrush" : "QuietBrush");
         Feedback.Text = message;
         Feedback.Visibility = Visibility.Visible;
     }

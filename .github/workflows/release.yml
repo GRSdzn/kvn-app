@@ -42,3 +42,21 @@ jobs:
           if ($LASTEXITCODE -eq 0) { exit 0 }
           gh release create "$tag" "$env:KVN_RELEASE_ASSET" "$env:KVN_RELEASE_ASSET.sha256" --repo "$repo" --verify-tag --latest --generate-notes --title "KVN $tag"
           exit $LASTEXITCODE
+      - name: Verify the built-in upgrade from v1.0.0
+        if: github.ref_name != 'v1.0.0'
+        timeout-minutes: 5
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP 'kvn-baseline'
+          gh release download v1.0.0 --repo "$env:GITHUB_REPOSITORY" --pattern 'KVN-win-x64.zip' --dir "$folder"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $zip = Join-Path $folder 'KVN-win-x64.zip'
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '1C39106A9B1F4C531749CF3E187C2CE4068728D8004683823FB798E7DB03B498') {
+            throw 'The v1.0.0 baseline does not match the published archive.'
+          }
+          $baseline = Join-Path $folder 'app'
+          Expand-Archive -LiteralPath $zip -DestinationPath $baseline
+          dotnet run --project tests/Kvn.Upgrade/Kvn.Upgrade.csproj -c Release "-p:BaselinePath=$baseline" -- "$env:GITHUB_REF_NAME"
+          exit $LASTEXITCODE

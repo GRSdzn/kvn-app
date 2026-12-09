@@ -10,9 +10,11 @@ namespace Kvn.Windows;
 internal sealed record SavedFeed(Guid Id, string Name, string Url, FeedKind Kind,
     Subscription? Cached = null, DateTimeOffset? UpdatedAt = null, string? Error = null);
 
+internal enum InterfaceTheme { Rose, Dark, Light }
+
 internal sealed record WorkspaceSettings(SavedFeed[] Feeds, Guid? SelectedFeed, string? SelectedNode,
     LocalRule[] Rules, bool ForceFull, string[] Favorites, string[]? DirectApplications = null, bool RouteApplications = false,
-    bool AutoReconnect = true)
+    bool AutoReconnect = true, InterfaceTheme Theme = InterfaceTheme.Rose)
 {
     public const string FileName = "workspace.dat";
     public static WorkspaceSettings Load(ClientStorage store)
@@ -95,6 +97,8 @@ public sealed class HomeRowTemplateSelector : DataTemplateSelector
 
 internal sealed class ServerView : Notifies
 {
+    public enum DelayBand { Unknown, Fast, Moderate, Slow }
+
     public FeedView Feed { get; }
     public VlessNode Node { get; }
     public string Id { get; }
@@ -120,9 +124,9 @@ internal sealed class ServerView : Notifies
         }
     }
     public string Ping => IsMeasuring ? "…" : Latency is { } ms ? $"{ms} мс" : Checked ? "Нет ответа" : "—";
-    public string LatencyColor => Latency switch
+    public DelayBand LatencyBand => Latency switch
     {
-        < 150 => "#7CE5AE", < 330 => "#F2CE91", not null => "#FFA8B5", _ => "#BDADCA"
+        < 150 => DelayBand.Fast, < 330 => DelayBand.Moderate, not null => DelayBand.Slow, _ => DelayBand.Unknown
     };
 
     public ServerView(FeedView feed, VlessNode node)
@@ -147,7 +151,7 @@ internal sealed class ServerView : Notifies
         Checked = true;
         Latency = milliseconds;
         Notify(nameof(Ping));
-        Notify(nameof(LatencyColor));
+        Notify(nameof(LatencyBand));
     }
 }
 

@@ -9,6 +9,28 @@ public partial class App : Application
     private Mutex? windowInstance;
     private EventWaitHandle? showSignal;
     private RegisteredWaitHandle? showListener;
+    private ResourceDictionary? palette;
+    private InterfaceTheme currentTheme;
+
+    internal void ApplyTheme(InterfaceTheme theme)
+    {
+        var dictionaries = Resources.MergedDictionaries;
+        palette ??= dictionaries.Single(dictionary =>
+            dictionary.Source?.OriginalString.EndsWith("Themes/Rose.xaml", StringComparison.Ordinal) == true);
+        if (theme != currentTheme)
+        {
+            var next = new ResourceDictionary
+            {
+                Source = new Uri($"/Kvn.Windows;component/Themes/{theme}.xaml", UriKind.Relative)
+            };
+            dictionaries[dictionaries.IndexOf(palette)] = next;
+            palette = next;
+            currentTheme = theme;
+        }
+#pragma warning disable WPF0001 // Use native WPF colors for caption bars, scrollbars, and menus.
+        ThemeMode = theme == InterfaceTheme.Light ? ThemeMode.Light : ThemeMode.Dark;
+#pragma warning restore WPF0001
+    }
 
     protected override async void OnStartup(StartupEventArgs e)
     {

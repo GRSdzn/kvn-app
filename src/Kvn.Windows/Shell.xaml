@@ -1,70 +1,10 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <LinearGradientBrush x:Key="ShellBackdrop" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#1C102A" Offset="0"/>
-        <GradientStop Color="#251239" Offset=".51"/>
-        <GradientStop Color="#1B102E" Offset="1"/>
-    </LinearGradientBrush>
-    <RadialGradientBrush x:Key="CanvasTint" Center=".20,.68" GradientOrigin=".20,.68" RadiusX=".8" RadiusY=".84">
-        <GradientStop Color="#6033154E" Offset="0"/>
-        <GradientStop Color="#282C124A" Offset=".60"/>
-        <GradientStop Color="#00190E27" Offset="1"/>
-    </RadialGradientBrush>
-    <SolidColorBrush x:Key="DividerBrush" Color="#36DCC4E6"/>
-    <SolidColorBrush x:Key="RowFill" Color="#20DCB1F7"/>
-    <SolidColorBrush x:Key="RowSelected" Color="#38D3A3EF"/>
-    <SolidColorBrush x:Key="ReceiveBrush" Color="#81E3AD"/>
-    <LinearGradientBrush x:Key="PowerRing" StartPoint="0,.15" EndPoint="1,.8">
-        <GradientStop Color="#FFCAF7" Offset="0"/>
-        <GradientStop Color="#EB58FF" Offset=".29"/>
-        <GradientStop Color="#9170FF" Offset=".75"/>
-        <GradientStop Color="#CEBEFF" Offset="1"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="PowerRingConnected" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#E3FFCB" Offset="0"/>
-        <GradientStop Color="#80EFAC" Offset=".40"/>
-        <GradientStop Color="#43B6BC" Offset=".82"/>
-        <GradientStop Color="#A9F5E5" Offset="1"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="PowerRingIssue" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFC8CB" Offset="0"/>
-        <GradientStop Color="#E66D98" Offset=".5"/>
-        <GradientStop Color="#A764A0" Offset="1"/>
-    </LinearGradientBrush>
-    <RadialGradientBrush x:Key="PowerGlow" RadiusX=".5" RadiusY=".5">
-        <GradientStop Color="#00B762F4" Offset=".43"/>
-        <GradientStop Color="#56AF60F4" Offset=".66"/>
-        <GradientStop Color="#2F9356ED" Offset=".75"/>
-        <GradientStop Color="#139358EA" Offset=".85"/>
-        <GradientStop Color="#049358EA" Offset=".93"/>
-        <GradientStop Color="#009358EA" Offset="1"/>
-    </RadialGradientBrush>
-    <RadialGradientBrush x:Key="PowerGlowConnected" RadiusX=".5" RadiusY=".5">
-        <GradientStop Color="#0044DEAD" Offset=".43"/>
-        <GradientStop Color="#4B44DEAD" Offset=".66"/>
-        <GradientStop Color="#1C44DEAD" Offset=".80"/>
-        <GradientStop Color="#0444DEAD" Offset=".93"/>
-        <GradientStop Color="#0044DEAD" Offset="1"/>
-    </RadialGradientBrush>
-    <RadialGradientBrush x:Key="PowerGlowIssue" RadiusX=".5" RadiusY=".5">
-        <GradientStop Color="#00EE739F" Offset=".43"/>
-        <GradientStop Color="#46EE739F" Offset=".66"/>
-        <GradientStop Color="#19EE739F" Offset=".80"/>
-        <GradientStop Color="#04EE739F" Offset=".93"/>
-        <GradientStop Color="#00EE739F" Offset="1"/>
-    </RadialGradientBrush>
-    <RadialGradientBrush x:Key="PowerFace" Center=".29,.14" GradientOrigin=".29,.14" RadiusX=".8" RadiusY=".86">
-        <GradientStop Color="#4B255B" Offset="0"/>
-        <GradientStop Color="#2B1540" Offset=".6"/>
-        <GradientStop Color="#1C102F" Offset="1"/>
-    </RadialGradientBrush>
-
     <Geometry x:Key="LogoIcon">M1,10 L6,10 Q7,10 8,7 L9.5,3 Q11,0 12,5 L15,16 Q16,20 18,16 L20,9 Q21,7 23,10 L25,10</Geometry>
     <Geometry x:Key="HomeIcon">M2,11 L12,3 22,11 M5,9 L5,21 10,21 10,15 14,15 14,21 19,21 19,9</Geometry>
     <Geometry x:Key="ServerIcon">M5,3 L19,3 Q21,3 21,5 L21,9 Q21,11 19,11 L5,11 Q3,11 3,9 L3,5 Q3,3 5,3 M5,13 L19,13 Q21,13 21,15 L21,19 Q21,21 19,21 L5,21 Q3,21 3,19 L3,15 Q3,13 5,13 M7,7 L8,7 M11,7 L12,7 M7,17 L8,17 M11,17 L12,17 M17,7 L18,7 M17,17 L18,17</Geometry>
     <Geometry x:Key="FeedIcon">M2,8 L12,3 22,8 12,13 Z M2,12 L12,17 22,12 M2,16 L12,21 22,16</Geometry>
     <Geometry x:Key="FeedGroupIcon">M3,7 Q3,5 5,5 L9,5 11,7 19,7 Q21,7 21,9 L21,18 Q21,20 19,20 L5,20 Q3,20 3,18 Z M3,10 L21,10</Geometry>
-    <Geometry x:Key="FeedSectionIcon">M10,8 L13,5 A4,4 0 0 1 19,11 L16,14 M14,16 L11,19 A4,4 0 0 1 5,13 L8,10 M9,15 L15,9</Geometry>
     <Geometry x:Key="RoutingIcon">M12,4 A2,2 0 1 1 11.99,4 M5,15 A2,2 0 1 1 4.99,15 M19,15 A2,2 0 1 1 18.99,15 M12,8 L12,11 M5,15 L5,13 12,11 19,13 19,15</Geometry>
     <Geometry x:Key="SettingsIcon">M9,3 L15,3 15.6,6 18,7 20.5,6.6 22,10 20,12 20,14 21.5,16 19,19 16,18.5 14.5,20 14,22 10,22 9.5,20 7.5,18.5 5,19 2.5,16 4,14 4,12 2,10 3.5,6.6 6,7 8.4,6 Z M12,9 A3,3 0 1 1 11.99,9</Geometry>
     <Geometry x:Key="PlusIcon">M12,4 L12,20 M4,12 L20,12</Geometry>
@@ -90,9 +30,9 @@
         <Setter Property="IsHitTestVisible" Value="False"/>
     </Style>
     <Style x:Key="SidebarItem" TargetType="RadioButton">
-        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-        <Setter Property="FontSize" Value="13"/>
-        <Setter Property="Height" Value="42"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="FontSize" Value="{StaticResource BodySize}"/>
+        <Setter Property="Height" Value="38"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
         <Setter Property="Template">
@@ -104,14 +44,14 @@
                                 <VisualStateGroup.Transitions><VisualTransition GeneratedDuration="0:0:.14"/></VisualStateGroup.Transitions>
                                 <VisualState x:Name="Normal"/>
                                 <VisualState x:Name="MouseOver"><Storyboard>
-                                    <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To=".72" Duration="0"/>
+                                    <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0"/>
                                 </Storyboard></VisualState>
                                 <VisualState x:Name="Pressed"><Storyboard>
                                     <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0"/>
                                 </Storyboard></VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
-                        <Border x:Name="Hover" Background="#13FFFFFF" Opacity="0" CornerRadius="7" Margin="5,3,5,3" IsHitTestVisible="False"/>
+                        <Border x:Name="Hover" Background="{DynamicResource HoverBrush}" Opacity="0" CornerRadius="7" Margin="5,3,5,3" IsHitTestVisible="False"/>
                         <Grid x:Name="ItemLayout" Margin="15,0,7,0">
                             <Grid.ColumnDefinitions><ColumnDefinition x:Name="GlyphColumn" Width="41"/><ColumnDefinition/></Grid.ColumnDefinitions>
                             <Path x:Name="Icon" Style="{StaticResource LineIcon}" Data="{TemplateBinding Tag}" Width="21" Height="21" HorizontalAlignment="Left"/>
@@ -120,7 +60,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Icon" Property="Stroke" Value="{StaticResource AccentBrush}"/>
+                            <Setter TargetName="Icon" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                         </Trigger>
                         <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Window}}" Value="Compact">
                             <Setter TargetName="GlyphColumn" Property="Width" Value="29"/>
@@ -138,8 +78,30 @@
         <Setter Property="MinHeight" Value="32"/>
     </Style>
     <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource QuietButton}">
+        <Style.Resources>
+            <Style x:Key="ButtonFeedbackShape" TargetType="Border">
+                <Setter Property="Width" Value="28"/>
+                <Setter Property="Height" Value="28"/>
+                <Setter Property="CornerRadius" Value="14"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+        </Style.Resources>
         <Setter Property="Width" Value="34"/>
         <Setter Property="Padding" Value="5"/>
+        <Setter Property="FocusVisualStyle">
+            <Setter.Value>
+                <Style>
+                    <Setter Property="Control.Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <Ellipse Width="28" Height="28" Stroke="{DynamicResource AccentBrush}" StrokeThickness="1"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
     </Style>
     <Style x:Key="LatencyIconButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
         <Setter Property="Width" Value="30"/>
@@ -157,7 +119,7 @@
         <Setter Property="Width" Value="43"/>
         <Setter Property="Height" Value="38"/>
         <Setter Property="IsTabStop" Value="False"/>
-        <Setter Property="Background" Value="#2DFFFFFF"/>
+        <Setter Property="Background" Value="{DynamicResource HoverBrush}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -186,11 +148,14 @@
         </Setter>
     </Style>
     <Style x:Key="ChromeCloseButton" TargetType="Button" BasedOn="{StaticResource ChromeButton}">
-        <Setter Property="Background" Value="#C63254"/>
+        <Setter Property="Background" Value="{DynamicResource ChromeCloseFill}"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White"/></Trigger>
+        </Style.Triggers>
     </Style>
     <Style x:Key="PowerButton" TargetType="Button">
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PowerGlyphBrush}"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Width" Value="170"/>
         <Setter Property="Height" Value="162"/>
@@ -206,45 +171,37 @@
                                 </VisualStateGroup.Transitions>
                                 <VisualState x:Name="Normal"/>
                                 <VisualState x:Name="MouseOver"><Storyboard>
-                                    <DoubleAnimation Storyboard.TargetName="HoverFace" Storyboard.TargetProperty="Opacity" To=".1" Duration="0"/>
+                                    <DoubleAnimation Storyboard.TargetName="HoverFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0"/>
                                 </Storyboard></VisualState>
                                 <VisualState x:Name="Pressed"><Storyboard>
-                                    <DoubleAnimation Storyboard.TargetName="PressFace" Storyboard.TargetProperty="Opacity" To=".23" Duration="0"/>
+                                    <DoubleAnimation Storyboard.TargetName="PressFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0"/>
                                 </Storyboard></VisualState>
                                 <VisualState x:Name="Disabled"/>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
-                        <Ellipse x:Name="Halo" Fill="{StaticResource PowerGlow}" IsHitTestVisible="False"/>
-                        <Ellipse x:Name="Face" Width="112" Height="112" Fill="{StaticResource PowerFace}"
-                                 Stroke="{StaticResource PowerRing}" StrokeThickness="1.8"/>
-                        <Ellipse x:Name="HoverFace" Width="109" Height="109" Fill="#DACAFF" Opacity="0" IsHitTestVisible="False"/>
-                        <Ellipse x:Name="PressFace" Width="109" Height="109" Fill="#090312" Opacity="0" IsHitTestVisible="False"/>
-                        <Ellipse x:Name="Inner" Width="105" Height="105" Stroke="{StaticResource PowerRing}" StrokeThickness="1" Opacity=".27" IsHitTestVisible="False"/>
+                        <Ellipse x:Name="Halo" Fill="{DynamicResource PowerGlow}" IsHitTestVisible="False"/>
+                        <Ellipse x:Name="Face" Width="112" Height="112" Fill="{DynamicResource PowerFace}"
+                                 Stroke="{DynamicResource PowerRing}" StrokeThickness="1.8"/>
+                        <Ellipse x:Name="HoverFace" Width="109" Height="109" Fill="{DynamicResource PowerHoverBrush}" Opacity="0" IsHitTestVisible="False"/>
+                        <Ellipse x:Name="PressFace" Width="109" Height="109" Fill="{DynamicResource PowerPressBrush}" Opacity="0" IsHitTestVisible="False"/>
+                        <Ellipse x:Name="Inner" Width="105" Height="105" Stroke="{DynamicResource PowerRing}" StrokeThickness="1" Opacity=".27" IsHitTestVisible="False"/>
                         <Path x:Name="PowerGlyph" Data="{StaticResource PowerIcon}" Style="{StaticResource LineIcon}" Width="35" Height="35"
-                              Stroke="White" StrokeThickness="3.1" HorizontalAlignment="Center"/>
+                              Stroke="{TemplateBinding Foreground}" StrokeThickness="3.1" HorizontalAlignment="Center"/>
                         <Grid x:Name="Loader" Width="122" Height="122" RenderTransformOrigin=".5,.5" Visibility="Collapsed" IsHitTestVisible="False">
                             <Grid.RenderTransform><RotateTransform x:Name="SpinnerRotation"/></Grid.RenderTransform>
-                            <Path Data="M 61,4 A 57,57 0 0 1 118,61" StrokeThickness="3" StrokeEndLineCap="Round">
-                                <Path.Stroke>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                        <GradientStop Color="#00B477FF" Offset="0"/>
-                                        <GradientStop Color="#94C895FF" Offset=".55"/>
-                                        <GradientStop Color="#FFFAE3FF" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Path.Stroke>
-                            </Path>
+                            <Path Data="M 61,4 A 57,57 0 0 1 118,61" Stroke="{DynamicResource SpinnerBrush}" StrokeThickness="3" StrokeEndLineCap="Round"/>
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Tag" Value="Connected">
-                            <Setter TargetName="Halo" Property="Fill" Value="{StaticResource PowerGlowConnected}"/>
-                            <Setter TargetName="Face" Property="Stroke" Value="{StaticResource PowerRingConnected}"/>
-                            <Setter TargetName="Inner" Property="Stroke" Value="{StaticResource PowerRingConnected}"/>
+                            <Setter TargetName="Halo" Property="Fill" Value="{DynamicResource PowerGlowConnected}"/>
+                            <Setter TargetName="Face" Property="Stroke" Value="{DynamicResource PowerRingConnected}"/>
+                            <Setter TargetName="Inner" Property="Stroke" Value="{DynamicResource PowerRingConnected}"/>
                         </Trigger>
                         <Trigger Property="Tag" Value="Error">
-                            <Setter TargetName="Halo" Property="Fill" Value="{StaticResource PowerGlowIssue}"/>
-                            <Setter TargetName="Face" Property="Stroke" Value="{StaticResource PowerRingIssue}"/>
-                            <Setter TargetName="Inner" Property="Stroke" Value="{StaticResource PowerRingIssue}"/>
+                            <Setter TargetName="Halo" Property="Fill" Value="{DynamicResource PowerGlowIssue}"/>
+                            <Setter TargetName="Face" Property="Stroke" Value="{DynamicResource PowerRingIssue}"/>
+                            <Setter TargetName="Inner" Property="Stroke" Value="{DynamicResource PowerRingIssue}"/>
                         </Trigger>
                         <Trigger Property="Tag" Value="Busy">
                             <Setter TargetName="Loader" Property="Visibility" Value="Visible"/>
@@ -253,7 +210,7 @@
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions><Condition Property="IsKeyboardFocused" Value="True"/><Condition Property="IsMouseOver" Value="False"/></MultiTrigger.Conditions>
-                            <Setter TargetName="Inner" Property="Opacity" Value=".72"/>
+                            <Setter TargetName="Inner" Property="Opacity" Value=".9"/>
                         </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -261,24 +218,26 @@
         </Setter>
     </Style>
     <Style x:Key="SettingsRow" TargetType="Border">
-        <Setter Property="Padding" Value="17,15"/>
+        <Setter Property="Padding" Value="14,12"/>
         <Setter Property="Margin" Value="0,0,0,8"/>
         <Setter Property="CornerRadius" Value="8"/>
-        <Setter Property="Background" Value="#15DDBCF2"/>
+        <Setter Property="Background" Value="{DynamicResource SettingsFill}"/>
     </Style>
     <Style x:Key="RuleRow" TargetType="ListBoxItem">
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="Padding" Value="9"/>
+        <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border x:Name="RuleFill" CornerRadius="6" Background="Transparent" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter/>
-                    </Border>
+                    <Grid Background="Transparent">
+                        <Border x:Name="RuleFill" CornerRadius="6" BorderThickness="1" IsHitTestVisible="False"/>
+                        <Border Style="{StaticResource HoverLayer}"/>
+                        <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                    </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="RuleFill" Property="Background" Value="{StaticResource RowFill}"/></Trigger>
-                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="RuleFill" Property="Background" Value="{StaticResource RowSelected}"/></Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="RuleFill" Property="BorderBrush" Value="{StaticResource AccentBrush}"/><Setter TargetName="RuleFill" Property="BorderThickness" Value="1"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="RuleFill" Property="Background" Value="{DynamicResource RowSelected}"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="RuleFill" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/><Setter TargetName="RuleFill" Property="BorderThickness" Value="1"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

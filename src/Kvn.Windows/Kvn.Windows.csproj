@@ -10,7 +10,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\Kvn.ico</ApplicationIcon>
     <AssemblyTitle>KVN</AssemblyTitle>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>KVN</Product>
     <!-- WPF requires its DPI declaration at launch. WinForms supplies only the native tray component. -->
     <NoWarn>$(NoWarn);WFO0003</NoWarn>

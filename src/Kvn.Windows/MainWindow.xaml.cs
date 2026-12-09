@@ -36,6 +36,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer trafficTimer;
     private readonly DispatcherTimer reconnectTimer;
     private readonly TrayIcon? tray;
+    private InterfaceTheme appearance;
     private Guid? selectedFeedId;
     private string? selectedNodeId;
     private Guid? activeFeedId;
@@ -95,11 +96,14 @@ public partial class MainWindow : Window
             favorites.UnionWith(settings.Favorites);
             AutoReconnectToggle.IsChecked = settings.AutoReconnect;
             ModePicker.SelectedIndex = settings.RouteApplications ? 2 : settings.ForceFull ? 1 : 0;
+            if (Enum.IsDefined(settings.Theme)) appearance = settings.Theme;
         }
         catch (Exception ex) when (ex is IOException or CryptographicException or System.Text.Json.JsonException)
         {
             ShowStatus("Не удалось открыть сохранённые настройки Windows.", true);
         }
+        ThemePicker.SelectedValue = appearance.ToString();
+        if (Application.Current is App app) app.ApplyTheme(appearance);
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(StartupKey);
@@ -169,20 +173,37 @@ public partial class MainWindow : Window
     private bool ForceFull => ModePicker.SelectedIndex != 0;
     private bool RouteApplications => ModePicker.SelectedIndex == 2;
 
-    private void SaveWorkspace() => storage.SaveProtected(WorkspaceSettings.FileName,
+    private void SaveWorkspace(InterfaceTheme? theme = null) => storage.SaveProtected(WorkspaceSettings.FileName,
         new WorkspaceSettings(feeds.Select(feed => feed.Record).ToArray(), selectedFeedId, selectedNodeId,
             localRules.ToArray(), ForceFull, favorites.ToArray(), directApps.Select(app => app.Path).ToArray(), RouteApplications,
-            AutoReconnectToggle.IsChecked == true));
+            AutoReconnectToggle.IsChecked == true, theme ?? appearance));
+
+    private void ThemeChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!ready || ThemePicker.SelectedValue is not string value ||
+            !Enum.TryParse<InterfaceTheme>(value, out var theme) || theme == appearance) return;
+        try
+        {
+            SaveWorkspace(theme);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException)
+        {
+            ThemePicker.SelectedValue = appearance.ToString();
+            ShowStatus("Не удалось сохранить тему оформления.", true);
+            return;
+        }
+        appearance = theme;
+        if (Application.Current is App app) app.ApplyTheme(appearance);
+    }
 
     private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (Rail is null || HomeEmpty is null) return;
         bool compact = ActualWidth < 830;
         Tag = compact ? "Compact" : "Standard";
-        Rail.Width = new GridLength(compact ? 185 : 225);
-        RuntimeState.FontSize = compact ? 23 : 26;
+        Rail.Width = new GridLength(compact ? 175 : 208);
+        RuntimeState.SetResourceReference(TextBlock.FontSizeProperty, compact ? "PageSize" : "StatusSize");
         ConnectionStatus.Margin = compact ? new Thickness(12, 1, 0, 0) : new Thickness(16, 1, 41, 0);
-        ReceiveSpeed.FontSize = SendSpeed.FontSize = compact ? 11 : 12;
     }
 
     private void Window_StateChanged(object? sender, EventArgs e)
@@ -1077,7 +1098,7 @@ public partial class MainWindow : Window
 
     private void ShowStatus(string message, bool error = false)
     {
-        StatusLine.Foreground = (Brush)FindResource(error ? "ErrorBrush" : "QuietBrush");
+        StatusLine.SetResourceReference(TextBlock.ForegroundProperty, error ? "ErrorBrush" : "QuietBrush");
         StatusLine.Text = message;
         StatusLine.ToolTip = message;
         if (message.Length == 0) return;

@@ -5,8 +5,8 @@
         xmlns:local="clr-namespace:Kvn.Windows"
         Title="KVN" Icon="Assets/Kvn.ico" Width="1040" Height="706" MinWidth="652" MinHeight="480"
         WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
-        Background="{StaticResource ShellBackdrop}" Foreground="{StaticResource TextBrush}"
-        FontFamily="Segoe UI Variable, Segoe UI" FontSize="13" ThemeMode="Dark" UseLayoutRounding="True"
+        Background="{DynamicResource ShellBackdrop}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="{StaticResource UiFont}" FontSize="{StaticResource BodySize}" UseLayoutRounding="True"
         SizeChanged="Window_SizeChanged" StateChanged="Window_StateChanged" PreviewKeyDown="Window_KeyDown">
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="49" GlassFrameThickness="0" ResizeBorderThickness="7" CornerRadius="9" UseAeroCaptionButtons="False"/>
@@ -17,7 +17,7 @@
         <Style TargetType="TextBox" BasedOn="{StaticResource KvnTextBox}"/>
         <Style TargetType="ComboBox" BasedOn="{StaticResource KvnComboBox}"/>
         <Style TargetType="CheckBox" BasedOn="{StaticResource KvnCheckBox}"/>
-        <Style TargetType="MenuItem"><Setter Property="Foreground" Value="{StaticResource TextBrush}"/></Style>
+        <Style TargetType="MenuItem"><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Style>
         <Style x:Key="FeedRefreshButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
             <Setter Property="Tag" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
             <Setter Property="AutomationProperties.Name" Value="Обновить подписку"/>
@@ -31,7 +31,7 @@
                         </Path>
                         <DataTemplate.Triggers>
                             <DataTrigger Binding="{Binding IsRefreshing}" Value="True">
-                                <Setter TargetName="RefreshGlyph" Property="Stroke" Value="{StaticResource AccentBrush}"/>
+                                <Setter TargetName="RefreshGlyph" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
@@ -65,28 +65,39 @@
             </Style.Triggers>
         </Style>
         <DataTemplate x:Key="ServerListItem">
-            <Grid MinHeight="45" Margin="0,1">
-                <Border x:Name="SelectionPlate" CornerRadius="8" Background="{StaticResource RowSelected}" Opacity="0" IsHitTestVisible="False"/>
-                <Grid Margin="8,0">
+            <Grid MinHeight="43" Margin="0,1">
+                <Border x:Name="SelectionPlate" CornerRadius="7" Background="{DynamicResource RowSelected}" Opacity="0" IsHitTestVisible="False"/>
+                <Grid Margin="0,0,8,0">
                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="30"/><ColumnDefinition Width="31"/></Grid.ColumnDefinitions>
-                    <Button Click="SelectServer_Click" Tag="{Binding}" Style="{StaticResource QuietButton}" HorizontalContentAlignment="Stretch"
-                            Padding="4,0" BorderThickness="0" AutomationProperties.Name="{Binding Name}">
+                    <Button Click="SelectServer_Click" Tag="{Binding}" Style="{StaticResource QuietButton}" HorizontalContentAlignment="Stretch" FontWeight="Normal"
+                            Padding="12,0,4,0" BorderThickness="0" AutomationProperties.Name="{Binding Name}">
                         <Grid>
                             <Grid.ColumnDefinitions><ColumnDefinition Width="33"/><ColumnDefinition Width="30"/><ColumnDefinition/><ColumnDefinition x:Name="TransportColumn" Width="101"/><ColumnDefinition x:Name="LatencyColumn" Width="72"/></Grid.ColumnDefinitions>
                             <Grid Width="17" Height="17" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                <Ellipse x:Name="RadioOuter" Stroke="#716388" StrokeThickness="1.5"/>
-                                <Ellipse x:Name="RadioInner" Fill="{StaticResource AccentBrush}" Width="8" Height="8" Visibility="Collapsed"/>
+                                <Ellipse x:Name="RadioOuter" Stroke="{DynamicResource ChoiceOutline}" StrokeThickness="1.5"/>
+                                <Ellipse x:Name="RadioInner" Fill="{DynamicResource AccentBrush}" Width="8" Height="8" Visibility="Collapsed"/>
                             </Grid>
                             <Grid Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left">
-                                <TextBlock x:Name="CountryCode" Text="{Binding Country}" FontSize="10" Foreground="{StaticResource QuietBrush}" Visibility="Collapsed"/>
+                                <TextBlock x:Name="CountryCode" Text="{Binding Country}" FontSize="{StaticResource TinySize}" Foreground="{DynamicResource QuietBrush}" Visibility="Collapsed"/>
                                 <Image x:Name="ServerFlag" Source="{Binding Flag}" Width="24" Height="16"/>
                             </Grid>
-                            <TextBlock Grid.Column="2" Text="{Binding Name}" FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0"
+                            <TextBlock Grid.Column="2" Text="{Binding Name}" FontSize="{StaticResource BodySize}" VerticalAlignment="Center" Margin="0,0,6,0"
                                        TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
-                            <TextBlock Grid.Column="3" Text="{Binding Transport}" FontSize="12" FontWeight="Normal" TextTrimming="CharacterEllipsis" Foreground="{StaticResource QuietBrush}"
+                            <TextBlock Grid.Column="3" Text="{Binding Transport}" FontSize="{StaticResource CaptionSize}" FontWeight="Normal" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource QuietBrush}"
                                        VerticalAlignment="Center" HorizontalAlignment="Right" ToolTip="{Binding Transport}"/>
-                            <TextBlock Grid.Column="4" Text="{Binding Ping}" FontSize="12" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" Margin="3,0,5,0"
-                                       Foreground="{Binding LatencyColor}" VerticalAlignment="Center" ToolTip="Время установки TCP-соединения до узла. Проверка доступна на странице «Серверы»."/>
+                            <TextBlock Grid.Column="4" Text="{Binding Ping}" FontSize="{StaticResource CaptionSize}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" Margin="3,0,5,0"
+                                       VerticalAlignment="Center" ToolTip="Время установки TCP-соединения до узла.">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource QuietBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding LatencyBand}" Value="Fast"><Setter Property="Foreground" Value="{DynamicResource ReceiveBrush}"/></DataTrigger>
+                                            <DataTrigger Binding="{Binding LatencyBand}" Value="Moderate"><Setter Property="Foreground" Value="{DynamicResource CautionBrush}"/></DataTrigger>
+                                            <DataTrigger Binding="{Binding LatencyBand}" Value="Slow"><Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/></DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </Grid>
                     </Button>
                     <Button Grid.Column="1" Click="MeasureServer_Click" Tag="{Binding}"
@@ -117,12 +128,12 @@
                     <DataTrigger.ExitActions><BeginStoryboard><Storyboard>
                         <DoubleAnimation Storyboard.TargetName="SelectionPlate" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:.13"/>
                     </Storyboard></BeginStoryboard></DataTrigger.ExitActions>
-                    <Setter TargetName="RadioOuter" Property="Stroke" Value="{StaticResource AccentBrush}"/>
+                    <Setter TargetName="RadioOuter" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                     <Setter TargetName="RadioInner" Property="Visibility" Value="Visible"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding IsFavorite}" Value="True">
-                    <Setter TargetName="FavoriteIcon" Property="Fill" Value="{StaticResource AccentBrush}"/>
-                    <Setter TargetName="FavoriteIcon" Property="Stroke" Value="{StaticResource AccentBrush}"/>
+                    <Setter TargetName="FavoriteIcon" Property="Fill" Value="{DynamicResource AccentBrush}"/>
+                    <Setter TargetName="FavoriteIcon" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding Flag}" Value="{x:Null}">
                     <Setter TargetName="ServerFlag" Property="Visibility" Value="Collapsed"/>
@@ -136,22 +147,23 @@
         </DataTemplate>
         <DataTemplate x:Key="SubscriptionGroup">
             <StackPanel>
-                <Grid MinHeight="49" Margin="0,4">
+                <Grid MinHeight="46" Margin="0,4">
                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="34"/><ColumnDefinition Width="33"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
                     <ToggleButton IsChecked="{Binding Feed.Expanded, Mode=TwoWay}" Click="FoldFeed_Click" Padding="7,5"
-                                  FocusVisualStyle="{StaticResource KeyboardFocus}" AutomationProperties.Name="{Binding Feed.Name}">
+                                  Cursor="Hand" FocusVisualStyle="{StaticResource KeyboardFocus}" AutomationProperties.Name="{Binding Feed.Name}">
                         <ToggleButton.Template>
                             <ControlTemplate TargetType="ToggleButton">
-                                <Border x:Name="GroupHover" CornerRadius="7" Background="Transparent" Padding="{TemplateBinding Padding}">
-                                    <Grid>
+                                <Grid Background="Transparent">
+                                    <Border Style="{StaticResource HoverLayer}"/>
+                                    <Grid Margin="{TemplateBinding Padding}">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition Width="34"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                                        <Path x:Name="Chevron" Style="{StaticResource LineIcon}" Data="{StaticResource ChevronIcon}" Width="12" Height="12" Stroke="{StaticResource TextBrush}" RenderTransformOrigin=".5,.5" HorizontalAlignment="Left">
+                                        <Path x:Name="Chevron" Style="{StaticResource LineIcon}" Data="{StaticResource ChevronIcon}" Width="12" Height="12" Stroke="{DynamicResource TextBrush}" RenderTransformOrigin=".5,.5" HorizontalAlignment="Left">
                                             <Path.RenderTransform><RotateTransform/></Path.RenderTransform>
                                         </Path>
-                                        <Path Grid.Column="1" Style="{StaticResource LineIcon}" Data="{StaticResource FeedGroupIcon}" Stroke="{StaticResource TextBrush}" Width="20" Height="20" HorizontalAlignment="Left"/>
+                                        <Path Grid.Column="1" Style="{StaticResource LineIcon}" Data="{StaticResource FeedGroupIcon}" Stroke="{DynamicResource TextBrush}" Width="20" Height="20" HorizontalAlignment="Left"/>
                                         <ContentPresenter Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
                                     </Grid>
-                                </Border>
+                                </Grid>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsChecked" Value="True">
                                         <Trigger.EnterActions><BeginStoryboard><Storyboard>
@@ -161,12 +173,11 @@
                                             <DoubleAnimation Storyboard.TargetName="Chevron" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0:0:.15"/>
                                         </Storyboard></BeginStoryboard></Trigger.ExitActions>
                                     </Trigger>
-                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="GroupHover" Property="Background" Value="#13FFFFFF"/></Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
                         </ToggleButton.Template>
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="{Binding Feed.Name}" FontSize="14" FontWeight="SemiBold" Margin="0,1,16,1" TextTrimming="CharacterEllipsis" MaxWidth="225"/>
+                            <TextBlock Text="{Binding Feed.Name}" FontSize="{StaticResource BodySize}" FontWeight="SemiBold" Margin="0,1,16,1" TextTrimming="CharacterEllipsis" MaxWidth="208"/>
                             <TextBlock Text="{Binding Feed.Summary}" Style="{StaticResource Caption}" Margin="0,2,13,2" VerticalAlignment="Center"/>
                             <TextBlock Text="{Binding Feed.Schedule}" Style="{StaticResource Caption}" Margin="0,2" VerticalAlignment="Center"/>
                         </WrapPanel>
@@ -178,7 +189,7 @@
                     <Button Grid.Column="3" Tag="{Binding Feed}" Click="FeedMenu_Click" Style="{StaticResource IconButton}" ToolTip="Действия с подпиской" AutomationProperties.Name="Действия с подпиской">
                         <Path Style="{StaticResource LineIcon}" Data="{StaticResource DotsIcon}" Width="16" Height="11" StrokeThickness="2.1"/>
                         <Button.ContextMenu>
-                            <ContextMenu Background="{StaticResource SurfaceBrush}" Foreground="{StaticResource TextBrush}">
+                            <ContextMenu Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}">
                                 <MenuItem Header="Обновить" Click="RefreshFeed_Click"/>
                                 <MenuItem Header="Изменить подписку" Click="EditFeed_Click"/>
                                 <Separator/>
@@ -190,27 +201,29 @@
                 <StackPanel Visibility="{Binding Feed.Expanded, Converter={StaticResource Visible}}">
                     <TextBlock Text="{Binding Feed.Description, TargetNullValue=''}" Style="{StaticResource FeedDescription}"
                                Margin="9,0,9,7" MaxHeight="44" TextTrimming="CharacterEllipsis" ToolTip="{Binding Feed.Description}"/>
-                    <TextBlock Text="{Binding Feed.Error}" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" Margin="10,0,8,7">
+                    <TextBlock Text="{Binding Feed.Error}" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" Margin="10,0,8,7">
                         <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
                             <DataTrigger Binding="{Binding Feed.Error}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
                         </Style.Triggers></Style></TextBlock.Style>
                     </TextBlock>
                 </StackPanel>
-                <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,0,0,4"/>
+                <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,0,0,4"/>
             </StackPanel>
         </DataTemplate>
         <local:HomeRowTemplateSelector x:Key="HomeRowTemplate" Group="{StaticResource SubscriptionGroup}" Server="{StaticResource ServerListItem}"/>
     </Window.Resources>
-    <Grid x:Name="Page" Background="{StaticResource ShellBackdrop}">
-        <Grid Background="{StaticResource CanvasTint}" IsHitTestVisible="False"/>
+    <Grid x:Name="Page" Background="{DynamicResource ShellBackdrop}">
+        <Grid Background="{DynamicResource CanvasTint}" IsHitTestVisible="False"/>
         <Grid>
             <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition/></Grid.RowDefinitions>
-            <Grid.ColumnDefinitions><ColumnDefinition x:Name="Rail" Width="225"/><ColumnDefinition/></Grid.ColumnDefinitions>
-            <StackPanel Orientation="Horizontal" Margin="30,0,0,0" VerticalAlignment="Center">
-                <Border Width="36" Height="36" CornerRadius="8" Background="#38D8A5E7">
-                    <Path Data="{StaticResource LogoIcon}" Style="{StaticResource LineIcon}" Stroke="{StaticResource AccentBrush}" Width="25" Height="19" StrokeThickness="2"/>
+            <Grid.ColumnDefinitions><ColumnDefinition x:Name="Rail" Width="208"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Border Grid.RowSpan="2" Background="{DynamicResource RailBrush}" BorderBrush="{DynamicResource RailDividerBrush}"
+                    BorderThickness="0,0,1,0" IsHitTestVisible="False"/>
+            <StackPanel Orientation="Horizontal" Margin="22,0,0,0" VerticalAlignment="Center">
+                <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource LogoFill}">
+                    <Path Data="{StaticResource LogoIcon}" Style="{StaticResource LineIcon}" Stroke="{DynamicResource AccentBrush}" Width="25" Height="19" StrokeThickness="2"/>
                 </Border>
-                <TextBlock Text="KVN" FontSize="21" FontWeight="SemiBold" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                <TextBlock Text="KVN" FontSize="{StaticResource BrandSize}" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,2,5,0" shell:WindowChrome.IsHitTestVisibleInChrome="True">
                 <Button x:Name="MinimizeButton" Style="{StaticResource ChromeButton}" Click="Minimize_Click" ToolTip="Свернуть" AutomationProperties.Name="Свернуть">
@@ -223,12 +236,12 @@
                     <Path Style="{StaticResource LineIcon}" Data="M4,4 L20,20 M20,4 L4,20" Width="12" Height="12"/>
                 </Button>
             </StackPanel>
-            <Grid Grid.Row="1" Margin="21,26,13,22">
+            <Grid Grid.Row="1" Margin="14,20,13,22">
                 <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <Grid x:Name="NavSelection" Height="42" VerticalAlignment="Top" IsHitTestVisible="False">
+                <Grid x:Name="NavSelection" Height="38" VerticalAlignment="Top" IsHitTestVisible="False">
                     <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
-                    <Border Background="{StaticResource RowFill}" CornerRadius="7" Margin="5,3,5,3"/>
-                    <Border Width="3" Margin="0,6,0,6" CornerRadius="3,0,0,3" HorizontalAlignment="Left" Background="{StaticResource AccentBrush}"/>
+                    <Border Background="{DynamicResource RowSelected}" CornerRadius="7" Margin="5,3,5,3"/>
+                    <Border Width="3" Margin="0,6,0,6" CornerRadius="3,0,0,3" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}"/>
                 </Grid>
                 <StackPanel>
                     <RadioButton x:Name="HomeNav" IsChecked="True" GroupName="Page" Style="{StaticResource SidebarItem}" Content="Главная" Tag="{StaticResource HomeIcon}" Click="Navigate_Click"/>
@@ -239,35 +252,35 @@
                 </StackPanel>
                 <Grid Grid.Row="1" Margin="8,0,0,0" ToolTip="Трафик сетевого туннеля KVN">
                     <Grid.RowDefinitions><RowDefinition Height="1"/><RowDefinition Height="34"/></Grid.RowDefinitions>
-                    <Border Background="{StaticResource DividerBrush}"/>
+                    <Border Background="{DynamicResource DividerBrush}"/>
                     <Grid Grid.Row="1" Margin="0,8,0,0">
                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="1"/><ColumnDefinition/></Grid.ColumnDefinitions>
                         <DockPanel>
-                            <Border DockPanel.Dock="Left" CornerRadius="7" Background="#204BBF90" Width="23" Height="23" Margin="0,0,5,0">
-                                <Path Style="{StaticResource LineIcon}" Data="{StaticResource DownIcon}" Stroke="{StaticResource ReceiveBrush}" Width="13" Height="13"/>
+                            <Border DockPanel.Dock="Left" CornerRadius="7" Background="{DynamicResource ReceiveFill}" Width="23" Height="23" Margin="0,0,5,0">
+                                <Path Style="{StaticResource LineIcon}" Data="{StaticResource DownIcon}" Stroke="{DynamicResource ReceiveBrush}" Width="13" Height="13"/>
                             </Border>
-                            <TextBlock x:Name="ReceiveSpeed" FontSize="12" Typography.NumeralAlignment="Tabular" Text="0 Б/с" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="ReceiveSpeed" FontSize="{StaticResource CaptionSize}" Typography.NumeralAlignment="Tabular" Text="0 Б/с" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                         </DockPanel>
-                        <Border Grid.Column="1" Background="{StaticResource DividerBrush}" Margin="0,3"/>
+                        <Border Grid.Column="1" Background="{DynamicResource DividerBrush}" Margin="0,3"/>
                         <DockPanel Grid.Column="2" Margin="6,0,0,0">
-                            <Border DockPanel.Dock="Left" CornerRadius="7" Background="#2FAC5DC2" Width="23" Height="23" Margin="0,0,5,0">
-                                <Path Style="{StaticResource LineIcon}" Data="{StaticResource UpIcon}" Stroke="{StaticResource AccentBrush}" Width="13" Height="13"/>
+                            <Border DockPanel.Dock="Left" CornerRadius="7" Background="{DynamicResource SendFill}" Width="23" Height="23" Margin="0,0,5,0">
+                                <Path Style="{StaticResource LineIcon}" Data="{StaticResource UpIcon}" Stroke="{DynamicResource AccentBrush}" Width="13" Height="13"/>
                             </Border>
-                            <TextBlock x:Name="SendSpeed" FontSize="12" Typography.NumeralAlignment="Tabular" Text="0 Б/с" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="SendSpeed" FontSize="{StaticResource CaptionSize}" Typography.NumeralAlignment="Tabular" Text="0 Б/с" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                         </DockPanel>
                     </Grid>
                 </Grid>
             </Grid>
-            <Grid Grid.Row="1" Grid.Column="1" Margin="30,8,27,13">
+            <Grid Grid.Row="1" Grid.Column="1" Margin="27,8,26,13">
                 <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid Grid.Row="0">
                     <Grid x:Name="HomePage">
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="43"/><RowDefinition/></Grid.RowDefinitions>
                         <Grid x:Name="ConnectionStatus" MinHeight="168" Margin="16,1,41,0">
                             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="170"/></Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,23,12,0">
-                                <TextBlock x:Name="RuntimeState" Text="VPN отключён" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
-                                <TextBlock x:Name="RuntimeDetail" Foreground="{StaticResource QuietBrush}" FontSize="13" Margin="0,6,0,0"
+                            <StackPanel Margin="0,26,12,0">
+                                <TextBlock x:Name="RuntimeState" Text="VPN отключён" FontSize="{StaticResource StatusSize}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                                <TextBlock x:Name="RuntimeDetail" Foreground="{DynamicResource QuietBrush}" FontSize="{StaticResource BodySize}" Margin="0,6,0,0"
                                            TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="51" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                 <Button x:Name="RetryHome" Content="Восстановить VPN" Style="{StaticResource PrimaryButton}"
                                         HorizontalAlignment="Left" Click="Connect_Click" Margin="0,10,0,10" Visibility="Collapsed"/>
@@ -277,20 +290,13 @@
                             <Button x:Name="ConnectButton" Grid.Column="1" Style="{StaticResource PowerButton}" Click="Connect_Click" VerticalAlignment="Top"
                                     ToolTip="Подключить VPN" AutomationProperties.Name="Подключить VPN"/>
                         </Grid>
-                        <DockPanel Grid.Row="1">
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Click="AddFeed_Click" Height="32" Padding="9,5" AutomationProperties.Name="Добавить подписку">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Style="{StaticResource LineIcon}" Data="{StaticResource PlusIcon}" Width="15" Height="15" Margin="0,0,6,0"/>
-                                        <TextBlock Text="Добавить" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
+                        <Button Grid.Row="1" Click="AddFeed_Click" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                Padding="10,5" AutomationProperties.Name="Добавить подписку">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource LineIcon}" Data="{StaticResource PlusIcon}" Width="15" Height="15" Margin="0,0,6,0"/>
+                                <TextBlock Text="Добавить подписку" VerticalAlignment="Center"/>
                             </StackPanel>
-                            <DockPanel VerticalAlignment="Center" Margin="4,0,8,0">
-                                <Path DockPanel.Dock="Left" Style="{StaticResource LineIcon}" Data="{StaticResource FeedSectionIcon}" Stroke="{StaticResource TextBrush}" Width="22" Height="22" Margin="0,0,11,0"/>
-                                <TextBlock Text="Подписки и серверы" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                            </DockPanel>
-                        </DockPanel>
+                        </Button>
                         <Grid Grid.Row="2" Margin="0,6,0,0">
                             <ListBox x:Name="HomeGroups" Style="{StaticResource VirtualServerList}" ItemTemplateSelector="{StaticResource HomeRowTemplate}"/>
                             <TextBlock x:Name="HomeEmpty" Text="Добавьте подписку, чтобы загрузить серверы." Margin="10,25,0,0"
@@ -336,7 +342,7 @@
                                                         <Button Style="{StaticResource QuietButton}" Content="Удалить" Tag="{Binding}" Click="DeleteFeed_Click"/>
                                                     </WrapPanel>
                                                     <StackPanel>
-                                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="{Binding Name}" FontSize="{StaticResource BodySize}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                                         <TextBlock Text="{Binding Description, TargetNullValue=''}" Style="{StaticResource FeedDescription}" Margin="0,3,0,0"/>
                                                         <WrapPanel Margin="0,5,0,0">
                                                             <TextBlock Text="{Binding Format}" Style="{StaticResource Caption}" Margin="0,0,9,0"/>
@@ -344,7 +350,7 @@
                                                             <TextBlock Text="{Binding Schedule}" Style="{StaticResource Caption}" Margin="0,0,9,0"/>
                                                         </WrapPanel>
                                                         <TextBlock Text="{Binding UpdatedText}" Style="{StaticResource Caption}" Margin="0,4,0,0"/>
-                                                        <TextBlock Text="{Binding Error}" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap"/>
                                                     </StackPanel>
                                                 </DockPanel>
                                             </Border>
@@ -355,7 +361,7 @@
                         </ScrollViewer>
                     </Grid>
                     <ScrollViewer x:Name="RoutesPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <StackPanel>
+                        <StackPanel Margin="0,0,12,0">
                             <DockPanel Margin="4,15,0,14">
                                 <Button x:Name="ApplyButton" DockPanel.Dock="Right" Content="Применить" Style="{StaticResource PrimaryButton}"
                                         ToolTip="Применить изменения к подключению" Click="Apply_Click" Margin="8,0,0,0" Visibility="Collapsed"/>
@@ -380,27 +386,27 @@
                                     <TextBlock x:Name="RouteOverviewDefault" FontWeight="SemiBold" Margin="0,5,0,10"/>
                                     <ListBox x:Name="RouteCategories" SelectedIndex="0" SelectionChanged="RouteCategory_Changed"
                                              ItemContainerStyle="{StaticResource RuleRow}" Background="Transparent" BorderThickness="0"
-                                             Foreground="{StaticResource TextBrush}" AutomationProperties.Name="Группы маршрутов">
+                                             Foreground="{DynamicResource TextBrush}" AutomationProperties.Name="Группы маршрутов">
                                         <ListBox.ItemsPanel>
                                             <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
                                         </ListBox.ItemsPanel>
-                                        <ListBoxItem Tag="proxy"><TextBlock x:Name="ViaVpnCount" Text="Через VPN" Foreground="{StaticResource ReceiveBrush}" TextWrapping="Wrap"/></ListBoxItem>
-                                        <ListBoxItem Tag="direct"><TextBlock x:Name="DirectCount" Text="Напрямую" Foreground="{StaticResource CautionBrush}" TextWrapping="Wrap"/></ListBoxItem>
-                                        <ListBoxItem Tag="block"><TextBlock x:Name="BlockCount" Text="Блокировка" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap"/></ListBoxItem>
+                                        <ListBoxItem Tag="proxy"><TextBlock x:Name="ViaVpnCount" Text="Через VPN" Foreground="{DynamicResource ReceiveBrush}" TextWrapping="Wrap"/></ListBoxItem>
+                                        <ListBoxItem Tag="direct"><TextBlock x:Name="DirectCount" Text="Напрямую" Foreground="{DynamicResource CautionBrush}" TextWrapping="Wrap"/></ListBoxItem>
+                                        <ListBoxItem Tag="block"><TextBlock x:Name="BlockCount" Text="Блокировка" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap"/></ListBoxItem>
                                     </ListBox>
                                     <TextBlock x:Name="RouteEntriesEmpty" Text="Нет явных правил в этой группе."
                                                Style="{StaticResource Caption}" Margin="5,8,0,0" Visibility="Collapsed"/>
                                     <ListBox x:Name="RouteEntries" Style="{StaticResource VirtualServerList}" ItemContainerStyle="{StaticResource RuleRow}"
-                                             Foreground="{StaticResource TextBrush}" MaxHeight="224" Margin="0,5,0,0"
+                                             Foreground="{DynamicResource TextBrush}" MaxHeight="224" Margin="0,5,0,0"
                                              IsTabStop="True" AutomationProperties.Name="Список правил для выбранного маршрута">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
                                                 <Grid>
                                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="86"/><ColumnDefinition Width="87"/></Grid.ColumnDefinitions>
                                                     <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Value}"/>
-                                                    <TextBlock Grid.Column="1" Text="{Binding Kind}" Foreground="{StaticResource QuietBrush}" FontSize="11" Margin="7,0,0,0"
+                                                    <TextBlock Grid.Column="1" Text="{Binding Kind}" Foreground="{DynamicResource QuietBrush}" FontSize="{StaticResource CaptionSize}" Margin="7,0,0,0"
                                                                VerticalAlignment="Center"/>
-                                                    <TextBlock Grid.Column="2" Text="{Binding Source}" Foreground="{StaticResource QuietBrush}" FontSize="11" Margin="6,0,0,0"
+                                                    <TextBlock Grid.Column="2" Text="{Binding Source}" Foreground="{DynamicResource QuietBrush}" FontSize="{StaticResource CaptionSize}" Margin="6,0,0,0"
                                                                VerticalAlignment="Center"/>
                                                 </Grid>
                                             </DataTemplate>
@@ -423,15 +429,15 @@
                                         <TextBlock x:Name="ApplicationsEmpty" Text="Список пуст. Все приложения идут через VPN."
                                                    Style="{StaticResource Caption}" Margin="0,3,0,0"/>
                                         <ListBox x:Name="ApplicationsList" Style="{StaticResource VirtualServerList}" ItemContainerStyle="{StaticResource RuleRow}"
-                                                 Foreground="{StaticResource TextBrush}" IsTabStop="True" MaxHeight="175"
+                                                 Foreground="{DynamicResource TextBrush}" IsTabStop="True" MaxHeight="175"
                                                  Margin="0,4,0,0" SelectionChanged="ApplicationsSelection_Changed"
                                                  AutomationProperties.Name="Приложения с прямым доступом">
                                             <ListBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <StackPanel>
                                                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
-                                                        <TextBlock Text="{Binding Path}" ToolTip="{Binding Path}" Foreground="{StaticResource QuietBrush}"
-                                                                   TextTrimming="CharacterEllipsis" FontSize="12" Margin="0,3,0,0"/>
+                                                        <TextBlock Text="{Binding Path}" ToolTip="{Binding Path}" Foreground="{DynamicResource QuietBrush}"
+                                                                   TextTrimming="CharacterEllipsis" FontSize="{StaticResource CaptionSize}" Margin="0,3,0,0"/>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </ListBox.ItemTemplate>
@@ -446,7 +452,7 @@
                                 <StackPanel>
                                     <TextBlock Text="Домен и действие" Style="{StaticResource Caption}" Margin="0,0,0,6"/>
                                     <Grid>
-                                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="136"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <TextBox x:Name="DomainBox" AutomationProperties.Name="Домен" KeyDown="DomainBox_KeyDown"/>
                                         <ComboBox x:Name="ActionPicker" Grid.Column="1" SelectedIndex="0" Margin="7,0" AutomationProperties.Name="Действие правила">
                                             <ComboBoxItem Content="Через VPN"/><ComboBoxItem Content="Напрямую"/><ComboBoxItem Content="Блокировать"/>
@@ -454,7 +460,7 @@
                                         <Button x:Name="AddRuleButton" Grid.Column="2" Content="Добавить" Click="AddRule_Click"/>
                                     </Grid>
                                     <TextBlock x:Name="EmptyRules" Text="Пока нет своих правил" Style="{StaticResource Caption}" Margin="0,11,0,0"/>
-                                    <ListBox x:Name="LocalRulesList" Background="Transparent" Foreground="{StaticResource TextBrush}"
+                                    <ListBox x:Name="LocalRulesList" Background="Transparent" Foreground="{DynamicResource TextBrush}"
                                              BorderThickness="0" MaxHeight="220" Margin="0,8,0,0" SelectionChanged="RuleSelectionChanged"
                                              ItemContainerStyle="{StaticResource RuleRow}"/>
                                     <WrapPanel x:Name="RuleActions" Margin="0,8,0,0">
@@ -468,8 +474,19 @@
                         </StackPanel>
                     </ScrollViewer>
                     <ScrollViewer x:Name="SettingsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <StackPanel>
+                        <StackPanel Margin="0,0,12,0">
                             <TextBlock Text="Настройки" Style="{StaticResource PageTitle}" Margin="4,19,0,17"/>
+                            <Border Style="{StaticResource SettingsRow}">
+                                <DockPanel>
+                                    <ComboBox x:Name="ThemePicker" DockPanel.Dock="Right" Width="140" SelectedValuePath="Tag"
+                                              SelectionChanged="ThemeChanged" AutomationProperties.LabeledBy="{Binding ElementName=ThemeLabel}">
+                                        <ComboBoxItem Content="Розовая" Tag="Rose"/>
+                                        <ComboBoxItem Content="Тёмная" Tag="Dark"/>
+                                        <ComboBoxItem Content="Светлая" Tag="Light"/>
+                                    </ComboBox>
+                                    <TextBlock x:Name="ThemeLabel" Text="Тема оформления" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </Border>
                             <Border Style="{StaticResource SettingsRow}">
                                 <DockPanel>
                                     <Button x:Name="UpdatesButton" DockPanel.Dock="Right" Content="Проверить обновления"

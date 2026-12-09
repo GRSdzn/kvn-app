@@ -5,6 +5,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Rose.xaml"/>
                 <ResourceDictionary Source="Interface.xaml"/>
                 <ResourceDictionary Source="Shell.xaml"/>
             </ResourceDictionary.MergedDictionaries>

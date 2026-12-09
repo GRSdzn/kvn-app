@@ -2,8 +2,8 @@ using System.IO;
 using System.Net.Http;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Animation;
 
 namespace Kvn.Windows;
@@ -119,7 +119,7 @@ internal partial class UpdateDialog : Window
     private void Show(string stage, string? details, bool error = false)
     {
         Stage.Text = stage;
-        Stage.Foreground = (Brush)FindResource(error ? "ErrorBrush" : "TextBrush");
+        Stage.SetResourceReference(TextBlock.ForegroundProperty, error ? "ErrorBrush" : "TextBrush");
         Details.Text = details ?? "";
         Details.Visibility = details is null ? Visibility.Collapsed : Visibility.Visible;
         Progress.Visibility = Visibility.Hidden;

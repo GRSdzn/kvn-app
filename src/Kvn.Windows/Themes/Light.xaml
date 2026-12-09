@@ -1,0 +1,45 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="RailBrush" Color="#F7F7F5"/>
+    <SolidColorBrush x:Key="RailDividerBrush" Color="#EAE9E6"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="FieldBrush" Color="#FAFAF9"/>
+    <SolidColorBrush x:Key="OutlineBrush" Color="#C8C5C0"/>
+    <SolidColorBrush x:Key="ChoiceOutline" Color="#827B72"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#37352F"/>
+    <SolidColorBrush x:Key="QuietBrush" Color="#66615A"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#7446A7"/>
+    <SolidColorBrush x:Key="CautionBrush" Color="#80521E"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="#9C3345"/>
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#E9E7E4"/>
+    <SolidColorBrush x:Key="RowFill" Color="#F3F2EF"/>
+    <SolidColorBrush x:Key="RowSelected" Color="#EFE7F7"/>
+    <SolidColorBrush x:Key="ReceiveBrush" Color="#236B4D"/>
+    <SolidColorBrush x:Key="ButtonFill" Color="#F9F8F7"/>
+    <SolidColorBrush x:Key="ButtonBorder" Color="#D9D6D0"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#150F0D0B"/>
+    <SolidColorBrush x:Key="PressedBrush" Color="#240F0D0B"/>
+    <SolidColorBrush x:Key="HoverStroke" Color="#96918A"/>
+    <SolidColorBrush x:Key="PanelOutline" Color="#E7E5E1"/>
+    <SolidColorBrush x:Key="SettingsFill" Color="#FAF9F7"/>
+    <SolidColorBrush x:Key="LogoFill" Color="#EEE6F5"/>
+    <SolidColorBrush x:Key="ReceiveFill" Color="#E3F1E9"/>
+    <SolidColorBrush x:Key="SendFill" Color="#EEE6F5"/>
+    <SolidColorBrush x:Key="ChromeCloseFill" Color="#BE3050"/>
+    <SolidColorBrush x:Key="PowerGlyphBrush" Color="#7446A7"/>
+    <SolidColorBrush x:Key="PowerHoverBrush" Color="#127446A7"/>
+    <SolidColorBrush x:Key="PowerPressBrush" Color="#217446A7"/>
+
+    <SolidColorBrush x:Key="ShellBackdrop" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="CanvasTint" Color="Transparent"/>
+    <SolidColorBrush x:Key="PowerRing" Color="#A083BC"/>
+    <SolidColorBrush x:Key="PowerRingConnected" Color="#398363"/>
+    <SolidColorBrush x:Key="PowerRingIssue" Color="#B65C6C"/>
+    <SolidColorBrush x:Key="PowerGlow" Color="Transparent"/>
+    <SolidColorBrush x:Key="PowerGlowConnected" Color="Transparent"/>
+    <SolidColorBrush x:Key="PowerGlowIssue" Color="Transparent"/>
+    <SolidColorBrush x:Key="PowerFace" Color="#F6F1FA"/>
+    <SolidColorBrush x:Key="SpinnerBrush" Color="#7446A7"/>
+    <SolidColorBrush x:Key="ProgressBrush" Color="#7446A7"/>
+</ResourceDictionary>
